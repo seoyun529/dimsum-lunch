@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="점심 點心 — 마음에 점 하나 찍듯, 하루 한가운데 딤섬 한 판. 딤섬 먹는 법과 딤섬 도감을 소개해요.">
+  <title>점심 點心 | 마음에 점 하나 찍듯, 찜기 한 판</title>
+  <!-- 다음 단계에서 만들 CSS 파일 -->
+  <link rel="stylesheet" href="css/style.css?v=102">
+</head>
+<body>
+
+  <!-- ========== 0. 로딩 화면 (CSS만: 막대가 차오르면 '들어가기' 버튼 등장 → 누르면 사라짐) ========== -->
+  <!-- 다른 페이지에서 main.html#top 으로 돌아올 때는 :target 이 생겨서 로딩 화면을 건너뛰어요 -->
+  <input type="checkbox" id="enter" class="loader-check">
+  <div class="loader" role="dialog" aria-label="점심 點心 들어가는 중">
+    <div class="loader-card">
+      <p class="loader-logo"><img src="../image/logo-mark-red.svg" alt=""><span class="logo-word"><span class="logo-ko">점심</span><span class="logo-zh" lang="zh-Hant"><span>點</span><span>心</span></span></span></p>
+      <div class="loader-swap">   <!-- 같은 자리에 겹쳐 두고, 막대가 다 차면 버튼으로 바뀌어요 -->
+        <div class="loader-status" role="status">
+          <p class="loader-text"><span>찜기 데우는 중…</span><span class="loader-pct" aria-hidden="true"><span class="loader-num">0%<br>10%<br>20%<br>30%<br>40%<br>50%<br>60%<br>70%<br>80%<br>90%<br>100%</span></span></p>
+          <div class="loader-bar"><span></span></div>
+        </div>
+        <label for="enter" class="loader-btn">다 쪄졌어요! 들어가기 →</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 1. GNB (상단 고정 메뉴) ========== -->
+  <header class="gnb">
+    <a href="main.html#top" class="gnb-logo" aria-label="점심 點心 처음으로"><img src="../image/logo-mark-cream.svg" alt=""><span class="logo-word"><span class="logo-ko">점심</span><span class="logo-zh" lang="zh-Hant"><span>點</span><span>心</span></span></span></a>
+
+    <nav class="gnb-nav" aria-label="주 메뉴">
+      <a href="#story" aria-current="page">딤섬이야기</a>
+      <a href="menu.html">메뉴</a>
+      <a href="game.html">한판받기</a>
+    </nav>
+
+    <div class="gnb-util">
+      <a href="game.html" class="gnb-cart gnb-coupon">쿠폰</a>
+      <a href="menu.html" class="gnb-cart">장바구니 <span class="badge">0</span></a>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ========== 2. 히어로 (로고 + 걷는 캐릭터) ========== -->
+    <section class="hero" id="top">
+      <!-- 배경 장식 구름 (연하게, 작게) -->
+      <img class="hero-cloud hc-1" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="hero-cloud hc-2" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="hero-cloud hc-3" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="hero-cloud hc-4" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="hero-cloud hc-5" src="../image/cloud.png" alt="" aria-hidden="true">
+      <h1 class="hero-logo"><span class="logo-ko">점심</span><span class="logo-zh" lang="zh-Hant">點心</span></h1>
+      <p class="hero-copy">마음에 점 하나 찍듯, 찜기 한 판</p>
+
+      <!-- 캐릭터 퍼레이드: 같은 3명을 4번 넣고 한 세트만큼씩 밀어야 끊김 없이 이어져요 -->
+      <div class="parade">
+        <div class="belt">
+          <div class="walker walker-xiao" role="img" aria-label="메롱 하며 걸어가는 샤오롱바오"></div>
+          <div class="walker walker-hagau" role="img" aria-label="젓가락으로 냠냠하며 걸어가는 하가우"></div>
+          <div class="walker walker-siumai" role="img" aria-label="손을 흔들며 걸어가는 시우마이"></div>
+
+          <!-- 반복용 3세트 (넓은 화면에서도 오른쪽 끝까지 채우려고 / 화면 읽기 프로그램이 반복해서 읽지 않게 aria-hidden) -->
+          <div class="walker walker-xiao" aria-hidden="true"></div>
+          <div class="walker walker-hagau" aria-hidden="true"></div>
+          <div class="walker walker-siumai" aria-hidden="true"></div>
+          <div class="walker walker-xiao" aria-hidden="true"></div>
+          <div class="walker walker-hagau" aria-hidden="true"></div>
+          <div class="walker walker-siumai" aria-hidden="true"></div>
+          <div class="walker walker-xiao" aria-hidden="true"></div>
+          <div class="walker walker-hagau" aria-hidden="true"></div>
+          <div class="walker walker-siumai" aria-hidden="true"></div>
+        </div>
+        <div class="ground"></div>
+      </div>
+    </section>
+
+
+    <!-- ========== 3. 이름 이야기 ========== -->
+    <section id="story" class="story" aria-labelledby="story-title">
+      <!-- 이스터에그 꽝: 점심 제목 옆 로고를 누르면 썩은 만두 (체크박스로 열고 닫기, JS 없음) -->
+      <input type="checkbox" id="bad-check" class="egg-check bad-check">
+      <div class="egg-pop bad-pop" role="dialog" aria-label="꽝">
+        <label for="bad-check" class="egg-dim"><span class="sr-only">닫기</span></label>
+        <div class="egg-ticket bad-card">
+          <span class="bad-badge">이런…</span>
+          <img class="bad-img" src="../image/rotten-dumpling.png" alt="상한 만두">
+          <strong class="bad-title">꽝!</strong>
+          <p class="bad-desc">너무 오래 찐 만두예요… 상해 버렸어요<br>진짜 쿠폰은 다른 곳에 숨어 있어요</p>
+          <label for="bad-check" class="egg-close"><span aria-hidden="true">×</span><span class="sr-only">닫기</span></label>
+        </div>
+      </div>
+      <div class="story-inner">
+        <!-- 點 + 心 (스크롤하면 두 글자가 가운데로 모여 하나가 돼요) -->
+        <div class="story-card" aria-hidden="true">
+          <div class="glyph g1"><span class="zh">點</span><span class="cap">점 찍을 점</span></div>
+          <span class="plus">+</span>
+          <div class="glyph g2"><span class="zh">心</span><span class="cap">마음 심</span></div>
+        </div>
+
+        <div class="story-text">
+          <h2 id="story-title"><span class="zh" lang="zh-Hant">點心</span> = <span class="ko">점심</span><label for="bad-check" class="egg" title="숨은 쿠폰?"><img src="../image/logo-mark-red.svg" alt="숨은 쿠폰 받기"></label></h2>
+          <p>點心은 <b>마음(心)에 점(點)을 찍듯 가볍게 먹는 음식</b>이라는 뜻이에요.</p>
+          <p>홍콩에서는 이 한자를 ‘딤섬’이라 읽고, 우리는 같은 한자를 매일 말하는 ‘점심’이라고 읽어요. 그래서 <span class="draw-line">점심 點心은, 하루 한가운데 딤섬 한 판으로 마음에 작은 점 하나 찍고 가는 곳이에요</span>.</p>
+          <p class="story-hours">평일 11:30 – 14:00, <b>점심시간에만</b> 찜기를 열어요.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 4. 딤섬 도감 (히어로 캐릭터 소개) ========== -->
+    <section class="dogam" aria-labelledby="dogam-title">
+      <div class="meander" aria-hidden="true"></div>
+
+      <img class="cloud cloud-1" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="cloud cloud-2" src="../image/cloud.png" alt="" aria-hidden="true">
+
+      <div class="dogam-inner">
+        <div class="dogam-head">
+          <img class="dogam-stamp" src="../image/stamp-dogam.png" alt="點心圖鑑">
+          <div>
+            <h2 id="dogam-title">딤섬 도감</h2>
+            <p>마우스를 올리면 속재료가, 카드를 누르면 캐릭터 프로필이 보여요</p>
+          </div>
+        </div>
+
+        <ul class="card-list">
+          <li>
+            <input type="checkbox" id="flip-hagau" class="flip-check">
+            <label for="flip-hagau" class="flip">
+              <span class="flip-inner">
+                <span class="flip-face flip-front">
+                  <img src="../image/dogam-hagau-card.png" alt="No.01 하가우(蝦餃), 속재료 새우·죽순">
+                  <img class="food" src="../image/dogam-hagau-food.png" alt="">
+                  <img class="over" src="../image/dogam-hagau-bub.png" alt="">
+                  
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="fb-head"><span class="fb-no" lang="en">No.01 · PROFILE</span><span class="fb-dia" aria-hidden="true"></span></span>
+                  <span class="fb-id">
+                    <img src="../image/dogam-hagau-art.png" alt="">
+                    <span class="fb-name"><strong>하가우</strong><span class="fb-zh" lang="zh-Hant">蝦餃</span><span class="fb-origin">광저우 · 찜 딤섬</span></span>
+                  </span>
+                  <span class="fb-row"><span class="fb-label">성격</span><span class="fb-text">“속이 다 비치는 투명한 성격. 숨기는 게 하나도 없어요.”</span></span>
+                  <span class="fb-row"><span class="fb-label">맛 메모</span><span class="fb-tags"><span class="tag">탱글</span><span class="tag">담백</span><span class="tag">은은한 단맛</span></span></span>
+                  <span class="fb-row"><span class="fb-label">짝꿍</span><span class="fb-text">소스 없이 그대로 · 재스민차</span></span>
+                  <span class="fb-foot"><a href="menu.html">메뉴에서 보기 →</a><span>↺ 다시 뒤집기</span></span>
+                </span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="flip-siumai" class="flip-check">
+            <label for="flip-siumai" class="flip">
+              <span class="flip-inner">
+                <span class="flip-face flip-front">
+                  <img src="../image/dogam-siumai-card.png" alt="No.02 시우마이(燒賣), 속재료 돼지고기·새우">
+                  <img class="food" src="../image/dogam-siumai-food.png" alt="">
+                  <img class="over" src="../image/dogam-siumai-bub.png" alt="">
+                  
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="fb-head"><span class="fb-no" lang="en">No.02 · PROFILE</span><span class="fb-dia" aria-hidden="true"></span></span>
+                  <span class="fb-id">
+                    <img src="../image/dogam-siumai-art.png" alt="">
+                    <span class="fb-name"><strong>시우마이</strong><span class="fb-zh" lang="zh-Hant">燒賣</span><span class="fb-origin">광둥 · 찜 딤섬</span></span>
+                  </span>
+                  <span class="fb-row"><span class="fb-label">성격</span><span class="fb-text">“윗머리가 열려 있는 솔직한 성격. 속을 다 보여 줘요.”</span></span>
+                  <span class="fb-row"><span class="fb-label">맛 메모</span><span class="fb-tags"><span class="tag">고소</span><span class="tag">탱글</span><span class="tag">감칠맛</span></span></span>
+                  <span class="fb-row"><span class="fb-label">짝꿍</span><span class="fb-text">간장 식초 소스 · 보이차</span></span>
+                  <span class="fb-foot"><a href="menu.html">메뉴에서 보기 →</a><span>↺ 다시 뒤집기</span></span>
+                </span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="flip-xiaolongbao" class="flip-check">
+            <label for="flip-xiaolongbao" class="flip">
+              <span class="flip-inner">
+                <span class="flip-face flip-front">
+                  <img src="../image/dogam-xiaolongbao-card.png" alt="No.03 샤오롱바오(小籠包), 속재료 돼지고기·육즙">
+                  <img class="food" src="../image/dogam-xiaolongbao-food.png" alt="">
+                  <img class="over" src="../image/dogam-xiaolongbao-bub.png" alt="">
+                  
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="fb-head"><span class="fb-no" lang="en">No.03 · PROFILE</span><span class="fb-dia" aria-hidden="true"></span></span>
+                  <span class="fb-id">
+                    <img src="../image/dogam-xiaolongbao-art.png" alt="">
+                    <span class="fb-name"><strong>샤오롱바오</strong><span class="fb-zh" lang="zh-Hant">小籠包</span><span class="fb-origin">상하이 · 찜 딤섬</span></span>
+                  </span>
+                  <span class="fb-row"><span class="fb-label">성격</span><span class="fb-text">“겉은 얌전한데 속은 뜨거운 국물로 꽉 찬 성격.”</span></span>
+                  <span class="fb-row"><span class="fb-label">맛 메모</span><span class="fb-tags"><span class="tag">진한 육즙</span><span class="tag">부드러움</span></span></span>
+                  <span class="fb-row"><span class="fb-label">짝꿍</span><span class="fb-text">생강채 + 식초 · 숟가락 필수</span></span>
+                  <span class="fb-foot"><a href="menu.html">메뉴에서 보기 →</a><span>↺ 다시 뒤집기</span></span>
+                </span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="flip-chashubao" class="flip-check">
+            <label for="flip-chashubao" class="flip">
+              <span class="flip-inner">
+                <span class="flip-face flip-front">
+                  <img src="../image/dogam-chashubao-card.png" alt="No.04 차슈바오(叉燒包), 속재료 바비큐 돼지고기">
+                  <img class="food" src="../image/dogam-chashubao-food.png" alt="">
+                  <img class="over" src="../image/dogam-chashubao-bub.png" alt="">
+                  
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="fb-head"><span class="fb-no" lang="en">No.04 · PROFILE</span><span class="fb-dia" aria-hidden="true"></span></span>
+                  <span class="fb-id">
+                    <img src="../image/dogam-chashubao-art.png" alt="">
+                    <span class="fb-name"><strong>차슈바오</strong><span class="fb-zh" lang="zh-Hant">叉燒包</span><span class="fb-origin">광저우 · 찜 딤섬</span></span>
+                  </span>
+                  <span class="fb-row"><span class="fb-label">성격</span><span class="fb-text">“폭신하고 넉넉한 성격. 너무 웃어서 머리가 살짝 터졌어요.”</span></span>
+                  <span class="fb-row"><span class="fb-label">맛 메모</span><span class="fb-tags"><span class="tag">달콤짭짤</span><span class="tag">폭신</span></span></span>
+                  <span class="fb-row"><span class="fb-label">짝꿍</span><span class="fb-text">소스 없이 그대로 · 보이차</span></span>
+                  <span class="fb-foot"><a href="menu.html">메뉴에서 보기 →</a><span>↺ 다시 뒤집기</span></span>
+                </span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="flip-chunjuan" class="flip-check">
+            <label for="flip-chunjuan" class="flip">
+              <span class="flip-inner">
+                <span class="flip-face flip-front">
+                  <img src="../image/dogam-chunjuan-card.png" alt="No.05 춘권(春卷), 속재료 채소·새우">
+                  <img class="food" src="../image/dogam-chunjuan-food.png" alt="">
+                  <img class="over" src="../image/dogam-chunjuan-bub.png" alt="">
+                  
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="fb-head"><span class="fb-no" lang="en">No.05 · PROFILE</span><span class="fb-dia" aria-hidden="true"></span></span>
+                  <span class="fb-id">
+                    <img src="../image/dogam-chunjuan-art.png" alt="">
+                    <span class="fb-name"><strong>춘권</strong><span class="fb-zh" lang="zh-Hant">春卷</span><span class="fb-origin">중국 남부 · 튀김 딤섬</span></span>
+                  </span>
+                  <span class="fb-row"><span class="fb-label">성격</span><span class="fb-text">“바삭바삭 활발한 성격. 한 입마다 소리가 나요.”</span></span>
+                  <span class="fb-row"><span class="fb-label">맛 메모</span><span class="fb-tags"><span class="tag">바삭</span><span class="tag">고소</span><span class="tag">아삭</span></span></span>
+                  <span class="fb-row"><span class="fb-label">짝꿍</span><span class="fb-text">새콤한 식초 간장</span></span>
+                  <span class="fb-foot"><a href="menu.html">메뉴에서 보기 →</a><span>↺ 다시 뒤집기</span></span>
+                </span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="flip-radish-cake" class="flip-check">
+            <label for="flip-radish-cake" class="flip">
+              <span class="flip-inner">
+                <span class="flip-face flip-front">
+                  <img src="../image/dogam-radish-cake-card.png" alt="No.06 무떡(蘿蔔糕), 속재료 무·중국 소시지·새우">
+                  <img class="food" src="../image/dogam-radish-cake-food.png" alt="">
+                  <img class="over" src="../image/dogam-radish-cake-bub.png" alt="">
+                  
+                </span>
+                <span class="flip-face flip-back">
+                  <span class="fb-head"><span class="fb-no" lang="en">No.06 · PROFILE</span><span class="fb-dia" aria-hidden="true"></span></span>
+                  <span class="fb-id">
+                    <img src="../image/dogam-radish-cake-art.png" alt="">
+                    <span class="fb-name"><strong>무떡</strong><span class="fb-zh" lang="zh-Hant">蘿蔔糕</span><span class="fb-origin">광둥 · 찐 뒤 굽는 딤섬</span></span>
+                  </span>
+                  <span class="fb-row"><span class="fb-label">성격</span><span class="fb-text">“겉은 노릇, 속은 촉촉한 반전 성격.”</span></span>
+                  <span class="fb-row"><span class="fb-label">맛 메모</span><span class="fb-tags"><span class="tag">촉촉</span><span class="tag">달큰</span><span class="tag">고소</span></span></span>
+                  <span class="fb-row"><span class="fb-label">짝꿍</span><span class="fb-text">XO 소스 · 간장</span></span>
+                  <span class="fb-foot"><a href="menu.html">메뉴에서 보기 →</a><span>↺ 다시 뒤집기</span></span>
+                </span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="meander" aria-hidden="true"></div>
+    </section>
+
+
+    <!-- ========== 4-1. 딤섬 먹는 법 (주문 직전 팁) ========== -->
+    <section class="eat" aria-labelledby="eat-title">
+      <!-- 이스터에그: 먹는 법 제목 왼쪽 위 로고를 누르면 천원 쿠폰 (체크박스로 열고 닫기, JS 없음) -->
+      <input type="checkbox" id="egg-check" class="egg-check">
+      <div class="egg-pop" role="dialog" aria-label="천원 할인 쿠폰">
+        <label for="egg-check" class="egg-dim"><span class="sr-only">닫기</span></label>
+        <div class="egg-ticket">
+          <div class="egg-main">
+            <span class="egg-badge">숨은 쿠폰 발견!</span>
+            <strong class="egg-price">1,000<small>원</small></strong>
+            <p class="egg-title">할인 쿠폰 1장 적립</p>
+            <p class="egg-desc">로고를 찾아낸 당신에게 드려요<br>매장에서 이 화면을 보여 주세요</p>
+          </div>
+          <div class="egg-side">
+            <span class="egg-stamp"><img src="../image/logo-mark-cream.svg" alt=""><span>적립 완료</span></span>
+            <span class="egg-code">JS-EGG-1000</span>
+          </div>
+          <label for="egg-check" class="egg-close"><span aria-hidden="true">×</span><span class="sr-only">쿠폰 닫기</span></label>
+        </div>
+      </div>
+      <!-- 배경 장식 구름 (연하게, 작게) -->
+      <img class="eat-cloud ec-1" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="eat-cloud ec-2" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="eat-cloud ec-3" src="../image/cloud.png" alt="" aria-hidden="true">
+      <img class="eat-cloud ec-4" src="../image/cloud.png" alt="" aria-hidden="true">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <p class="sec-label" lang="en">HOW TO EAT</p>
+          <h2 id="eat-title"><span class="bad-wrap"><label for="egg-check" class="egg bad-egg" title="숨은 쿠폰?"><img src="../image/logo-mark-red.svg" alt="숨은 쿠폰 받기"></label>딤섬, 이렇게 드세요</span></h2>
+          <p class="sec-sub">세 가지만 기억하면 처음 먹는 딤섬도 맛있게 먹을 수 있어요.</p>
+        </div>
+
+        <ol class="eat-list">
+          <li class="eat-card">
+            <div class="eat-top"><span class="eat-no">01</span><div class="eat-art" aria-hidden="true"><img src="../image/eat-tea-base.png" alt=""><img class="steam" src="../image/eat-tea-steam.png" alt=""><img class="steam s2" src="../image/eat-tea-steam.png" alt=""></div></div>
+            <h3>차 한 모금으로 시작</h3>
+            <p>보이차나 재스민차를 먼저 한 모금. 입안이 깔끔해져서 다음 딤섬 맛이 또렷해져요.</p>
+          </li>
+          <li class="eat-card">
+            <div class="eat-top"><span class="eat-no">02</span><div class="eat-art art-sauce" aria-hidden="true"><img src="../image/eat-sauce-base.png" alt=""><img class="sticks" src="../image/eat-sauce-sticks.png" alt=""></div></div>
+            <h3>소스는 간장 1 : 식초 1</h3>
+            <p>채 썬 생강을 조금 올리면 새콤한 소스가 고기 딤섬의 느끼함을 잡아 줘요.</p>
+          </li>
+          <li class="eat-card">
+            <div class="eat-top"><span class="eat-no">03</span><div class="eat-art art-spoon" aria-hidden="true"><div class="lift"><img src="../image/eat-spoon-base.png" alt=""><img class="steam" src="../image/eat-spoon-steam.png" alt=""><img class="steam s2" src="../image/eat-spoon-steam.png" alt=""></div></div></div>
+            <h3>숟가락 위에서 한 입</h3>
+            <p>샤오롱바오는 숟가락에 올려 피를 살짝 터뜨리고 국물부터 호로록. 뜨거우니 천천히!</p>
+          </li>
+        </ol>
+
+        <p class="eat-tip"><b lang="en">TIP</b> 하가우는 소스 없이 그대로 드세요. 새우의 단맛이 살아나요.</p>
+      </div>
+    </section>
+
+
+
+
+    <!-- ========== 5. 주문 방법 카드 2개 ========== -->
+    <div class="order">
+      <a href="menu.html" class="order-card">
+        <img src="../image/card-pick.png" alt="하나씩 골라 사기: 좋아하는 딤섬만 골라 장바구니에. 메뉴 보러 가기">
+      </a>
+      <a href="game.html" class="order-card">
+        <img src="../image/card-game.png" alt="딤섬 한 판 받기: 쏟아지는 딤섬 중 주문서에 있는 것만 수레에 쏙. 게임 시작하기">
+      </a>
+    </div>
+
+  </main>
+
+
+  <!-- ========== 6. 푸터 ========== -->
+  <footer class="footer">
+    <div class="footer-logo"><img src="../image/logo-mark-footer.svg" alt=""><span class="logo-word"><span class="logo-ko">점심</span><span class="logo-zh" lang="zh-Hant"><span>點</span><span>心</span></span></span></div>
+    <div class="footer-cols">
+      <div>
+        <h2 class="footer-title" lang="en">COMPANY INFORMATION</h2>
+        <ul class="footer-info">
+          <li>주식회사 디지털미디어디자인</li>
+          <li>경기도 의왕시 계원대학로 66 (내손동)</li>
+          <li>대표자 : 배서윤</li>
+          <li>영업 : 평일 11:30 – 14:00 (주말 · 공휴일 휴무)</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title" lang="en">HELP</h2>
+        <ul class="footer-info">
+          <li>전화 : <a href="tel:020000000">02-000-0000</a></li>
+          <li>상담시간 : 평일 9시~12시, 13시~18시(주말/공휴일 제외)</li>
+        </ul>
+      </div>
+    </div>
+    <img class="footer-map" src="../image/visit-map.png" alt="약도: 계원대학로 옆, 학교 정문 방향에 있는 점심 點心" width="320" height="234">
+    <p class="footer-copy" lang="en">Copyright © 2026 점심 點心. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

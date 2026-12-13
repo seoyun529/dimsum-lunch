@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="점심 點心 오늘의 딤섬 — 하가우부터 무떡까지 6가지 딤섬의 식감과 속재료를 살펴보고 골라 담아요.">
+  <title>메뉴 | 점심 點心</title>
+  <link rel="stylesheet" href="css/style.css?v=102">
+</head>
+<body>
+
+  <!-- 장바구니 담기 상태 (체크되면 알림 + 숫자 1) -->
+  <input type="checkbox" id="added" class="added-check">
+
+  <header class="gnb">
+    <a href="main.html#top" class="gnb-logo" aria-label="점심 點心 처음으로"><img src="../image/logo-mark-cream.svg" alt=""><span class="logo-word"><span class="logo-ko">점심</span><span class="logo-zh" lang="zh-Hant"><span>點</span><span>心</span></span></span></a>
+    <nav class="gnb-nav" aria-label="주 메뉴">
+      <a href="main.html#story">딤섬이야기</a>
+      <a href="menu.html" aria-current="page">메뉴</a>
+      <a href="game.html">한판받기</a>
+    </nav>
+    <div class="gnb-util">
+      <a href="game.html" class="gnb-cart gnb-coupon">쿠폰</a>
+      <a href="menu.html" class="gnb-cart">장바구니 <span class="badge"><span class="b0">0</span><span class="b1">1</span></span></a>
+    </div>
+  </header>
+
+  <main class="menu">
+  <!-- 딤섬 선택 상태: 6개 중 하나만 체크 (화면에는 안 보임) -->
+  <input type="radio" name="dish" id="d1" class="dish-radio">
+  <input type="radio" name="dish" id="d2" class="dish-radio" checked>
+  <input type="radio" name="dish" id="d3" class="dish-radio">
+  <input type="radio" name="dish" id="d4" class="dish-radio">
+  <input type="radio" name="dish" id="d5" class="dish-radio">
+  <input type="radio" name="dish" id="d6" class="dish-radio">
+
+    <p class="crumb">메뉴 › 딤섬</p>
+    <div class="menu-head">
+      <h1>오늘의 딤섬</h1>
+      <p class="counter"><span class="cnt c1">01</span><span class="cnt c2">02</span><span class="cnt c3">03</span><span class="cnt c4">04</span><span class="cnt c5">05</span><span class="cnt c6">06</span> / 06</p>
+    </div>
+
+    <!-- 캐러셀 -->
+    <div class="stage">
+      <div class="viewport">
+        <div class="track">
+        <label for="d1" class="slide s1">
+          <img class="steam" src="../image/steam.png" alt="">
+          <img class="dish" src="../image/menu-hagau.png" alt="하가우">
+        </label>
+        <label for="d2" class="slide s2">
+          <img class="steam" src="../image/steam.png" alt="">
+          <img class="dish" src="../image/menu-siumai.png?v=3" alt="시우마이">
+        </label>
+        <label for="d3" class="slide s3">
+          <img class="steam" src="../image/steam.png" alt="">
+          <img class="dish" src="../image/menu-xiaolongbao.png" alt="샤오롱바오">
+        </label>
+        <label for="d4" class="slide s4">
+          <img class="steam" src="../image/steam.png" alt="">
+          <img class="dish" src="../image/menu-chashubao.png" alt="차슈바오">
+        </label>
+        <label for="d5" class="slide s5">
+          <img class="steam" src="../image/steam.png" alt="">
+          <img class="dish" src="../image/menu-chunjuan.png" alt="춘권">
+        </label>
+        <label for="d6" class="slide s6">
+          <img class="steam" src="../image/steam.png" alt="">
+          <img class="dish" src="../image/menu-radish-cake.png" alt="무떡">
+        </label>
+        </div>
+      </div>
+
+      <label for="d6" class="arw prev a1"><span aria-hidden="true">‹</span><span class="sr-only">이전 딤섬</span></label>
+      <label for="d2" class="arw next a1"><span aria-hidden="true">›</span><span class="sr-only">다음 딤섬</span></label>
+      <label for="d1" class="arw prev a2"><span aria-hidden="true">‹</span><span class="sr-only">이전 딤섬</span></label>
+      <label for="d3" class="arw next a2"><span aria-hidden="true">›</span><span class="sr-only">다음 딤섬</span></label>
+      <label for="d2" class="arw prev a3"><span aria-hidden="true">‹</span><span class="sr-only">이전 딤섬</span></label>
+      <label for="d4" class="arw next a3"><span aria-hidden="true">›</span><span class="sr-only">다음 딤섬</span></label>
+      <label for="d3" class="arw prev a4"><span aria-hidden="true">‹</span><span class="sr-only">이전 딤섬</span></label>
+      <label for="d5" class="arw next a4"><span aria-hidden="true">›</span><span class="sr-only">다음 딤섬</span></label>
+      <label for="d4" class="arw prev a5"><span aria-hidden="true">‹</span><span class="sr-only">이전 딤섬</span></label>
+      <label for="d6" class="arw next a5"><span aria-hidden="true">›</span><span class="sr-only">다음 딤섬</span></label>
+      <label for="d5" class="arw prev a6"><span aria-hidden="true">‹</span><span class="sr-only">이전 딤섬</span></label>
+      <label for="d1" class="arw next a6"><span aria-hidden="true">›</span><span class="sr-only">다음 딤섬</span></label>
+
+      <div class="tabs">
+      <label for="d1" class="tab t1">하가우</label>
+      <label for="d2" class="tab t2">시우마이</label>
+      <label for="d3" class="tab t3">샤오롱바오</label>
+      <label for="d4" class="tab t4">차슈바오</label>
+      <label for="d5" class="tab t5">춘권</label>
+      <label for="d6" class="tab t6">무떡</label>
+      </div>
+    </div>
+
+    <!-- 딤섬별 정보 (선택된 것만 보임) -->
+
+  <!-- ===== 1. 하가우 ===== -->
+  <div class="info i1">
+    <!-- 수량 상태 (1~9판) -->
+    <input type="radio" name="qty1" id="q1-1" class="qr n1" checked aria-label="수량 1판">
+    <input type="radio" name="qty1" id="q1-2" class="qr n2" aria-label="수량 2판">
+    <input type="radio" name="qty1" id="q1-3" class="qr n3" aria-label="수량 3판">
+    <input type="radio" name="qty1" id="q1-4" class="qr n4" aria-label="수량 4판">
+    <input type="radio" name="qty1" id="q1-5" class="qr n5" aria-label="수량 5판">
+    <input type="radio" name="qty1" id="q1-6" class="qr n6" aria-label="수량 6판">
+    <input type="radio" name="qty1" id="q1-7" class="qr n7" aria-label="수량 7판">
+    <input type="radio" name="qty1" id="q1-8" class="qr n8" aria-label="수량 8판">
+    <input type="radio" name="qty1" id="q1-9" class="qr n9" aria-label="수량 9판">
+
+    <div class="detail">
+      <div class="about">
+        <div class="name-row"><h2>하가우</h2><span class="hanja">蝦餃</span></div>
+        <p class="desc">투명하고 쫄깃한 피 속으로 통새우가 비치는 광둥식 새우 만두예요. 주름이 많을수록 솜씨 좋은 딤섬이라고 해요.</p>
+        <ul class="chips"><li>새우</li><li>죽순</li></ul>
+      </div>
+
+      <div class="order-box">
+        <div class="price-row"><span>1판 (3개)</span><strong>8,400원</strong></div>
+        <div class="qty-row">
+          <span>수량</span>
+          <div class="stepper"><span class="step off m1" aria-hidden="true">−</span><label for="q1-1" class="step m2"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-2" class="step m3"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-3" class="step m4"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-4" class="step m5"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-5" class="step m6"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-6" class="step m7"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-7" class="step m8"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q1-8" class="step m9"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><span class="qv v1">1</span><span class="qv v2">2</span><span class="qv v3">3</span><span class="qv v4">4</span><span class="qv v5">5</span><span class="qv v6">6</span><span class="qv v7">7</span><span class="qv v8">8</span><span class="qv v9">9</span><label for="q1-2" class="step p1"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-3" class="step p2"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-4" class="step p3"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-5" class="step p4"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-6" class="step p5"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-7" class="step p6"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-8" class="step p7"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q1-9" class="step p8"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><span class="step off p9" aria-hidden="true">+</span></div>
+        </div>
+        <div class="sum-row"><span>합계</span><strong class="sv v1">8,400원</strong><strong class="sv v2">16,800원</strong><strong class="sv v3">25,200원</strong><strong class="sv v4">33,600원</strong><strong class="sv v5">42,000원</strong><strong class="sv v6">50,400원</strong><strong class="sv v7">58,800원</strong><strong class="sv v8">67,200원</strong><strong class="sv v9">75,600원</strong></div>
+        <label for="added" class="add-btn">장바구니 담기</label>
+      </div>
+    </div>
+
+    <section class="inside" aria-label="하가우 속 정보">
+      <div class="inside-head">
+        <h2>속을 들여다보면</h2>
+        <span>하가우 한 개에 들어가는 것들</span>
+      </div>
+
+      <div class="texture">
+        <div class="texture-title">식감 지도</div>
+          <div class="tex-bar"><span class="bar-label">쫄깃함</span><span class="dots" role="img" aria-label="5점 중 5점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">육즙</span><span class="dots" role="img" aria-label="5점 중 2점"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">바삭함</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+      </div>
+
+      <div class="tip"><span class="tip-title">먹는 TIP!</span><p>간장 없이 그대로 먹어야 새우의 단맛이 잘 느껴져요.</p></div>
+
+      <div class="facts">
+        <div><h3>속재료</h3><p><span class="ing">속은 통새우를 굵게 다져 넣어 씹을 때마다 탱글탱글하고, 아삭한 죽순이 새우 맛을 깔끔하게 잡아 줘요.</span> 피는 밀가루 대신 전분으로 빚어서, 찌면 속이 비칠 만큼 투명해져요.</p></div>
+        <div><h3>알레르기 유발 요인</h3><p>새우, 밀 함유</p></div>
+        <div><h3>원산지 정보</h3><p>새우(베트남산), 죽순(중국산), 밀전분(밀: 미국산), 감자전분(국내산)</p></div>
+      </div>
+    </section>
+
+    <div class="toast" role="status"><span class="check" aria-hidden="true">✓</span><span>하가우 <span class="tq v1">1</span><span class="tq v2">2</span><span class="tq v3">3</span><span class="tq v4">4</span><span class="tq v5">5</span><span class="tq v6">6</span><span class="tq v7">7</span><span class="tq v8">8</span><span class="tq v9">9</span>판을 장바구니에 담았어요</span></div>
+  </div>
+
+  <!-- ===== 2. 시우마이 ===== -->
+  <div class="info i2">
+    <!-- 수량 상태 (1~9판) -->
+    <input type="radio" name="qty2" id="q2-1" class="qr n1" checked aria-label="수량 1판">
+    <input type="radio" name="qty2" id="q2-2" class="qr n2" aria-label="수량 2판">
+    <input type="radio" name="qty2" id="q2-3" class="qr n3" aria-label="수량 3판">
+    <input type="radio" name="qty2" id="q2-4" class="qr n4" aria-label="수량 4판">
+    <input type="radio" name="qty2" id="q2-5" class="qr n5" aria-label="수량 5판">
+    <input type="radio" name="qty2" id="q2-6" class="qr n6" aria-label="수량 6판">
+    <input type="radio" name="qty2" id="q2-7" class="qr n7" aria-label="수량 7판">
+    <input type="radio" name="qty2" id="q2-8" class="qr n8" aria-label="수량 8판">
+    <input type="radio" name="qty2" id="q2-9" class="qr n9" aria-label="수량 9판">
+
+    <div class="detail">
+      <div class="about">
+        <div class="name-row"><h2>시우마이</h2><span class="hanja">燒賣</span></div>
+        <p class="desc">위가 활짝 열린 컵 모양 만두예요. 돼지고기와 새우를 꽉 채워 한입에 든든해요.</p>
+        <ul class="chips"><li>돼지고기</li><li>새우</li><li>표고버섯</li></ul>
+      </div>
+
+      <div class="order-box">
+        <div class="price-row"><span>1판 (4개)</span><strong>10,000원</strong></div>
+        <div class="qty-row">
+          <span>수량</span>
+          <div class="stepper"><span class="step off m1" aria-hidden="true">−</span><label for="q2-1" class="step m2"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-2" class="step m3"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-3" class="step m4"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-4" class="step m5"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-5" class="step m6"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-6" class="step m7"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-7" class="step m8"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q2-8" class="step m9"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><span class="qv v1">1</span><span class="qv v2">2</span><span class="qv v3">3</span><span class="qv v4">4</span><span class="qv v5">5</span><span class="qv v6">6</span><span class="qv v7">7</span><span class="qv v8">8</span><span class="qv v9">9</span><label for="q2-2" class="step p1"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-3" class="step p2"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-4" class="step p3"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-5" class="step p4"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-6" class="step p5"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-7" class="step p6"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-8" class="step p7"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q2-9" class="step p8"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><span class="step off p9" aria-hidden="true">+</span></div>
+        </div>
+        <div class="sum-row"><span>합계</span><strong class="sv v1">10,000원</strong><strong class="sv v2">20,000원</strong><strong class="sv v3">30,000원</strong><strong class="sv v4">40,000원</strong><strong class="sv v5">50,000원</strong><strong class="sv v6">60,000원</strong><strong class="sv v7">70,000원</strong><strong class="sv v8">80,000원</strong><strong class="sv v9">90,000원</strong></div>
+        <label for="added" class="add-btn">장바구니 담기</label>
+      </div>
+    </div>
+
+    <section class="inside" aria-label="시우마이 속 정보">
+      <div class="inside-head">
+        <h2>속을 들여다보면</h2>
+        <span>시우마이 한 개에 들어가는 것들</span>
+      </div>
+
+      <div class="texture">
+        <div class="texture-title">식감 지도</div>
+          <div class="tex-bar"><span class="bar-label">쫄깃함</span><span class="dots" role="img" aria-label="5점 중 3점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">육즙</span><span class="dots" role="img" aria-label="5점 중 3점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">바삭함</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+      </div>
+
+      <div class="tip"><span class="tip-title">먹는 TIP!</span><p>겨자를 푼 간장에 살짝 찍어 먹으면 고기 맛이 살아나요.</p></div>
+
+      <div class="facts">
+        <div><h3>속재료</h3><p><span class="ing">곱게 다진 돼지고기에 탱글한 새우를 섞고, 표고버섯으로 은은한 향과 감칠맛을 더했어요.</span> 위에 올린 빨간 고명은 맛보다 색을 위한 장식이에요.</p></div>
+        <div><h3>알레르기 유발 요인</h3><p>돼지고기, 새우, 밀, 대두 함유</p></div>
+        <div><h3>원산지 정보</h3><p>돼지고기(국내산), 새우(베트남산), 표고버섯(국내산), 밀가루(밀: 미국·호주산)</p></div>
+      </div>
+    </section>
+
+    <div class="toast" role="status"><span class="check" aria-hidden="true">✓</span><span>시우마이 <span class="tq v1">1</span><span class="tq v2">2</span><span class="tq v3">3</span><span class="tq v4">4</span><span class="tq v5">5</span><span class="tq v6">6</span><span class="tq v7">7</span><span class="tq v8">8</span><span class="tq v9">9</span>판을 장바구니에 담았어요</span></div>
+  </div>
+
+  <!-- ===== 3. 샤오롱바오 ===== -->
+  <div class="info i3">
+    <!-- 수량 상태 (1~9판) -->
+    <input type="radio" name="qty3" id="q3-1" class="qr n1" checked aria-label="수량 1판">
+    <input type="radio" name="qty3" id="q3-2" class="qr n2" aria-label="수량 2판">
+    <input type="radio" name="qty3" id="q3-3" class="qr n3" aria-label="수량 3판">
+    <input type="radio" name="qty3" id="q3-4" class="qr n4" aria-label="수량 4판">
+    <input type="radio" name="qty3" id="q3-5" class="qr n5" aria-label="수량 5판">
+    <input type="radio" name="qty3" id="q3-6" class="qr n6" aria-label="수량 6판">
+    <input type="radio" name="qty3" id="q3-7" class="qr n7" aria-label="수량 7판">
+    <input type="radio" name="qty3" id="q3-8" class="qr n8" aria-label="수량 8판">
+    <input type="radio" name="qty3" id="q3-9" class="qr n9" aria-label="수량 9판">
+
+    <div class="detail">
+      <div class="about">
+        <div class="name-row"><h2>샤오롱바오</h2><span class="hanja">小籠包</span></div>
+        <p class="desc">작은 대나무 찜기에 쪄 낸 상하이식 만두예요. 얇은 피 속 뜨거운 육즙은 숟가락 위에서 살짝 터뜨려 드세요.</p>
+        <ul class="chips"><li>돼지고기</li><li>육즙</li></ul>
+      </div>
+
+      <div class="order-box">
+        <div class="price-row"><span>1판 (4개)</span><strong>12,000원</strong></div>
+        <div class="qty-row">
+          <span>수량</span>
+          <div class="stepper"><span class="step off m1" aria-hidden="true">−</span><label for="q3-1" class="step m2"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-2" class="step m3"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-3" class="step m4"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-4" class="step m5"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-5" class="step m6"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-6" class="step m7"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-7" class="step m8"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q3-8" class="step m9"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><span class="qv v1">1</span><span class="qv v2">2</span><span class="qv v3">3</span><span class="qv v4">4</span><span class="qv v5">5</span><span class="qv v6">6</span><span class="qv v7">7</span><span class="qv v8">8</span><span class="qv v9">9</span><label for="q3-2" class="step p1"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-3" class="step p2"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-4" class="step p3"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-5" class="step p4"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-6" class="step p5"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-7" class="step p6"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-8" class="step p7"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q3-9" class="step p8"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><span class="step off p9" aria-hidden="true">+</span></div>
+        </div>
+        <div class="sum-row"><span>합계</span><strong class="sv v1">12,000원</strong><strong class="sv v2">24,000원</strong><strong class="sv v3">36,000원</strong><strong class="sv v4">48,000원</strong><strong class="sv v5">60,000원</strong><strong class="sv v6">72,000원</strong><strong class="sv v7">84,000원</strong><strong class="sv v8">96,000원</strong><strong class="sv v9">108,000원</strong></div>
+        <label for="added" class="add-btn">장바구니 담기</label>
+      </div>
+    </div>
+
+    <section class="inside" aria-label="샤오롱바오 속 정보">
+      <div class="inside-head">
+        <h2>속을 들여다보면</h2>
+        <span>샤오롱바오 한 개에 들어가는 것들</span>
+      </div>
+
+      <div class="texture">
+        <div class="texture-title">식감 지도</div>
+          <div class="tex-bar"><span class="bar-label">쫄깃함</span><span class="dots" role="img" aria-label="5점 중 2점"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">육즙</span><span class="dots" role="img" aria-label="5점 중 5점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">바삭함</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+      </div>
+
+      <div class="tip"><span class="tip-title">먹는 TIP!</span><p>숟가락에 올려 피를 살짝 찢고 국물부터 마신 뒤, 흑식초에 담근 생강채를 올려 드세요.</p></div>
+
+      <div class="facts">
+        <div><h3>속재료</h3><p><span class="ing">부드럽게 다진 돼지고기 속에 돼지 껍데기 육수를 굳혀 넣어서, 찌는 동안 녹아 뜨거운 국물이 돼요.</span> 피는 국물이 새지 않도록 얇지만 질기게 빚어요.</p></div>
+        <div><h3>알레르기 유발 요인</h3><p>돼지고기, 밀, 대두 함유</p></div>
+        <div><h3>원산지 정보</h3><p>돼지고기(국내산), 돼지껍데기 육수(국내산), 생강(국내산), 밀가루(밀: 미국·호주산)</p></div>
+      </div>
+    </section>
+
+    <div class="toast" role="status"><span class="check" aria-hidden="true">✓</span><span>샤오롱바오 <span class="tq v1">1</span><span class="tq v2">2</span><span class="tq v3">3</span><span class="tq v4">4</span><span class="tq v5">5</span><span class="tq v6">6</span><span class="tq v7">7</span><span class="tq v8">8</span><span class="tq v9">9</span>판을 장바구니에 담았어요</span></div>
+  </div>
+
+  <!-- ===== 4. 차슈바오 ===== -->
+  <div class="info i4">
+    <!-- 수량 상태 (1~9판) -->
+    <input type="radio" name="qty4" id="q4-1" class="qr n1" checked aria-label="수량 1판">
+    <input type="radio" name="qty4" id="q4-2" class="qr n2" aria-label="수량 2판">
+    <input type="radio" name="qty4" id="q4-3" class="qr n3" aria-label="수량 3판">
+    <input type="radio" name="qty4" id="q4-4" class="qr n4" aria-label="수량 4판">
+    <input type="radio" name="qty4" id="q4-5" class="qr n5" aria-label="수량 5판">
+    <input type="radio" name="qty4" id="q4-6" class="qr n6" aria-label="수량 6판">
+    <input type="radio" name="qty4" id="q4-7" class="qr n7" aria-label="수량 7판">
+    <input type="radio" name="qty4" id="q4-8" class="qr n8" aria-label="수량 8판">
+    <input type="radio" name="qty4" id="q4-9" class="qr n9" aria-label="수량 9판">
+
+    <div class="detail">
+      <div class="about">
+        <div class="name-row"><h2>차슈바오</h2><span class="hanja">叉燒包</span></div>
+        <p class="desc">달콤짭짤한 바비큐 돼지고기를 넣은 폭신한 찐빵이에요. 꼭대기가 살짝 갈라질 만큼 부풀어 올라요.</p>
+        <ul class="chips"><li>바비큐 돼지고기</li><li>양파</li></ul>
+      </div>
+
+      <div class="order-box">
+        <div class="price-row"><span>1판 (3개)</span><strong>9,600원</strong></div>
+        <div class="qty-row">
+          <span>수량</span>
+          <div class="stepper"><span class="step off m1" aria-hidden="true">−</span><label for="q4-1" class="step m2"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-2" class="step m3"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-3" class="step m4"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-4" class="step m5"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-5" class="step m6"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-6" class="step m7"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-7" class="step m8"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q4-8" class="step m9"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><span class="qv v1">1</span><span class="qv v2">2</span><span class="qv v3">3</span><span class="qv v4">4</span><span class="qv v5">5</span><span class="qv v6">6</span><span class="qv v7">7</span><span class="qv v8">8</span><span class="qv v9">9</span><label for="q4-2" class="step p1"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-3" class="step p2"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-4" class="step p3"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-5" class="step p4"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-6" class="step p5"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-7" class="step p6"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-8" class="step p7"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q4-9" class="step p8"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><span class="step off p9" aria-hidden="true">+</span></div>
+        </div>
+        <div class="sum-row"><span>합계</span><strong class="sv v1">9,600원</strong><strong class="sv v2">19,200원</strong><strong class="sv v3">28,800원</strong><strong class="sv v4">38,400원</strong><strong class="sv v5">48,000원</strong><strong class="sv v6">57,600원</strong><strong class="sv v7">67,200원</strong><strong class="sv v8">76,800원</strong><strong class="sv v9">86,400원</strong></div>
+        <label for="added" class="add-btn">장바구니 담기</label>
+      </div>
+    </div>
+
+    <section class="inside" aria-label="차슈바오 속 정보">
+      <div class="inside-head">
+        <h2>속을 들여다보면</h2>
+        <span>차슈바오 한 개에 들어가는 것들</span>
+      </div>
+
+      <div class="texture">
+        <div class="texture-title">식감 지도</div>
+          <div class="tex-bar"><span class="bar-label">쫄깃함</span><span class="dots" role="img" aria-label="5점 중 2점"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">육즙</span><span class="dots" role="img" aria-label="5점 중 2점"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">바삭함</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+      </div>
+
+      <div class="tip"><span class="tip-title">먹는 TIP!</span><p>따뜻할 때 반으로 갈라 김과 함께 올라오는 양념 냄새부터 즐겨 보세요.</p></div>
+
+      <div class="facts">
+        <div><h3>속재료</h3><p><span class="ing">꿀과 간장 양념을 발라 구운 바비큐 돼지고기(차슈)를 양파와 함께 굴소스 양념에 버무려 넣었어요.</span> 발효 반죽이 푹 부풀어 꼭대기가 살짝 갈라질 만큼 폭신해요.</p></div>
+        <div><h3>알레르기 유발 요인</h3><p>돼지고기, 밀, 대두, 굴 함유</p></div>
+        <div><h3>원산지 정보</h3><p>돼지고기(국내산), 양파(국내산), 굴소스(굴: 중국산), 밀가루(밀: 미국·호주산)</p></div>
+      </div>
+    </section>
+
+    <div class="toast" role="status"><span class="check" aria-hidden="true">✓</span><span>차슈바오 <span class="tq v1">1</span><span class="tq v2">2</span><span class="tq v3">3</span><span class="tq v4">4</span><span class="tq v5">5</span><span class="tq v6">6</span><span class="tq v7">7</span><span class="tq v8">8</span><span class="tq v9">9</span>판을 장바구니에 담았어요</span></div>
+  </div>
+
+  <!-- ===== 5. 춘권 ===== -->
+  <div class="info i5">
+    <!-- 수량 상태 (1~9판) -->
+    <input type="radio" name="qty5" id="q5-1" class="qr n1" checked aria-label="수량 1판">
+    <input type="radio" name="qty5" id="q5-2" class="qr n2" aria-label="수량 2판">
+    <input type="radio" name="qty5" id="q5-3" class="qr n3" aria-label="수량 3판">
+    <input type="radio" name="qty5" id="q5-4" class="qr n4" aria-label="수량 4판">
+    <input type="radio" name="qty5" id="q5-5" class="qr n5" aria-label="수량 5판">
+    <input type="radio" name="qty5" id="q5-6" class="qr n6" aria-label="수량 6판">
+    <input type="radio" name="qty5" id="q5-7" class="qr n7" aria-label="수량 7판">
+    <input type="radio" name="qty5" id="q5-8" class="qr n8" aria-label="수량 8판">
+    <input type="radio" name="qty5" id="q5-9" class="qr n9" aria-label="수량 9판">
+
+    <div class="detail">
+      <div class="about">
+        <div class="name-row"><h2>춘권</h2><span class="hanja">春卷</span></div>
+        <p class="desc">얇은 피에 채소와 새우를 돌돌 말아 바삭하게 튀겼어요. 봄을 맞던 날 먹던 음식이라 봄 춘(春) 자가 붙었어요.</p>
+        <ul class="chips"><li>채소</li><li>새우</li></ul>
+      </div>
+
+      <div class="order-box">
+        <div class="price-row"><span>1판 (3개)</span><strong>6,000원</strong></div>
+        <div class="qty-row">
+          <span>수량</span>
+          <div class="stepper"><span class="step off m1" aria-hidden="true">−</span><label for="q5-1" class="step m2"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-2" class="step m3"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-3" class="step m4"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-4" class="step m5"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-5" class="step m6"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-6" class="step m7"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-7" class="step m8"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q5-8" class="step m9"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><span class="qv v1">1</span><span class="qv v2">2</span><span class="qv v3">3</span><span class="qv v4">4</span><span class="qv v5">5</span><span class="qv v6">6</span><span class="qv v7">7</span><span class="qv v8">8</span><span class="qv v9">9</span><label for="q5-2" class="step p1"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-3" class="step p2"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-4" class="step p3"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-5" class="step p4"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-6" class="step p5"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-7" class="step p6"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-8" class="step p7"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q5-9" class="step p8"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><span class="step off p9" aria-hidden="true">+</span></div>
+        </div>
+        <div class="sum-row"><span>합계</span><strong class="sv v1">6,000원</strong><strong class="sv v2">12,000원</strong><strong class="sv v3">18,000원</strong><strong class="sv v4">24,000원</strong><strong class="sv v5">30,000원</strong><strong class="sv v6">36,000원</strong><strong class="sv v7">42,000원</strong><strong class="sv v8">48,000원</strong><strong class="sv v9">54,000원</strong></div>
+        <label for="added" class="add-btn">장바구니 담기</label>
+      </div>
+    </div>
+
+    <section class="inside" aria-label="춘권 속 정보">
+      <div class="inside-head">
+        <h2>속을 들여다보면</h2>
+        <span>춘권 한 개에 들어가는 것들</span>
+      </div>
+
+      <div class="texture">
+        <div class="texture-title">식감 지도</div>
+          <div class="tex-bar"><span class="bar-label">쫄깃함</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">육즙</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">바삭함</span><span class="dots" role="img" aria-label="5점 중 5점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span></div>
+      </div>
+
+      <div class="tip"><span class="tip-title">먹는 TIP!</span><p>식기 전에 칠리소스에 찍어 바삭할 때 드세요.</p></div>
+
+      <div class="facts">
+        <div><h3>속재료</h3><p><span class="ing">가늘게 채 썬 양배추와 당근, 목이버섯에 작게 썬 새우를 더해 종이처럼 얇은 밀전병 피로 말아 바삭하게 튀겼어요.</span></p></div>
+        <div><h3>알레르기 유발 요인</h3><p>새우, 밀, 대두 함유</p></div>
+        <div><h3>원산지 정보</h3><p>양배추(국내산), 당근(국내산), 목이버섯(중국산), 새우(베트남산), 밀가루(밀: 미국산)</p></div>
+      </div>
+    </section>
+
+    <div class="toast" role="status"><span class="check" aria-hidden="true">✓</span><span>춘권 <span class="tq v1">1</span><span class="tq v2">2</span><span class="tq v3">3</span><span class="tq v4">4</span><span class="tq v5">5</span><span class="tq v6">6</span><span class="tq v7">7</span><span class="tq v8">8</span><span class="tq v9">9</span>판을 장바구니에 담았어요</span></div>
+  </div>
+
+  <!-- ===== 6. 무떡 ===== -->
+  <div class="info i6">
+    <!-- 수량 상태 (1~9판) -->
+    <input type="radio" name="qty6" id="q6-1" class="qr n1" checked aria-label="수량 1판">
+    <input type="radio" name="qty6" id="q6-2" class="qr n2" aria-label="수량 2판">
+    <input type="radio" name="qty6" id="q6-3" class="qr n3" aria-label="수량 3판">
+    <input type="radio" name="qty6" id="q6-4" class="qr n4" aria-label="수량 4판">
+    <input type="radio" name="qty6" id="q6-5" class="qr n5" aria-label="수량 5판">
+    <input type="radio" name="qty6" id="q6-6" class="qr n6" aria-label="수량 6판">
+    <input type="radio" name="qty6" id="q6-7" class="qr n7" aria-label="수량 7판">
+    <input type="radio" name="qty6" id="q6-8" class="qr n8" aria-label="수량 8판">
+    <input type="radio" name="qty6" id="q6-9" class="qr n9" aria-label="수량 9판">
+
+    <div class="detail">
+      <div class="about">
+        <div class="name-row"><h2>무떡</h2><span class="hanja">蘿蔔糕</span></div>
+        <p class="desc">곱게 간 무와 쌀가루를 쪄서 굳힌 뒤 겉을 노릇하게 구웠어요. 겉은 바삭, 속은 부드러워요.</p>
+        <ul class="chips"><li>무</li><li>중국 소시지</li><li>새우</li></ul>
+      </div>
+
+      <div class="order-box">
+        <div class="price-row"><span>1판 (3개)</span><strong>7,200원</strong></div>
+        <div class="qty-row">
+          <span>수량</span>
+          <div class="stepper"><span class="step off m1" aria-hidden="true">−</span><label for="q6-1" class="step m2"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-2" class="step m3"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-3" class="step m4"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-4" class="step m5"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-5" class="step m6"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-6" class="step m7"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-7" class="step m8"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><label for="q6-8" class="step m9"><span aria-hidden="true">−</span><span class="sr-only">수량 줄이기</span></label><span class="qv v1">1</span><span class="qv v2">2</span><span class="qv v3">3</span><span class="qv v4">4</span><span class="qv v5">5</span><span class="qv v6">6</span><span class="qv v7">7</span><span class="qv v8">8</span><span class="qv v9">9</span><label for="q6-2" class="step p1"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-3" class="step p2"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-4" class="step p3"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-5" class="step p4"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-6" class="step p5"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-7" class="step p6"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-8" class="step p7"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><label for="q6-9" class="step p8"><span aria-hidden="true">+</span><span class="sr-only">수량 늘리기</span></label><span class="step off p9" aria-hidden="true">+</span></div>
+        </div>
+        <div class="sum-row"><span>합계</span><strong class="sv v1">7,200원</strong><strong class="sv v2">14,400원</strong><strong class="sv v3">21,600원</strong><strong class="sv v4">28,800원</strong><strong class="sv v5">36,000원</strong><strong class="sv v6">43,200원</strong><strong class="sv v7">50,400원</strong><strong class="sv v8">57,600원</strong><strong class="sv v9">64,800원</strong></div>
+        <label for="added" class="add-btn">장바구니 담기</label>
+      </div>
+    </div>
+
+    <section class="inside" aria-label="무떡 속 정보">
+      <div class="inside-head">
+        <h2>속을 들여다보면</h2>
+        <span>무떡 한 개에 들어가는 것들</span>
+      </div>
+
+      <div class="texture">
+        <div class="texture-title">식감 지도</div>
+          <div class="tex-bar"><span class="bar-label">쫄깃함</span><span class="dots" role="img" aria-label="5점 중 3점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">육즙</span><span class="dots" role="img" aria-label="5점 중 1점"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="tex-bar"><span class="bar-label">바삭함</span><span class="dots" role="img" aria-label="5점 중 4점"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></div>
+      </div>
+
+      <div class="tip"><span class="tip-title">먹는 TIP!</span><p>겉을 노릇하게 지져 바삭할 때 XO소스를 곁들여 보세요.</p></div>
+
+      <div class="facts">
+        <div><h3>속재료</h3><p><span class="ing">곱게 채 썬 무를 쌀가루와 섞고, 달짝지근한 중국 소시지(라창)와 고소한 말린 새우를 넣어 쪄서 굳혔어요.</span> 무가 반죽의 절반 넘게 들어가 촉촉하고 달아요.</p></div>
+        <div><h3>알레르기 유발 요인</h3><p>돼지고기, 새우, 대두 함유</p></div>
+        <div><h3>원산지 정보</h3><p>무(국내산), 쌀가루(쌀: 국내산), 중국 소시지(돼지고기: 국내산), 말린 새우(중국산)</p></div>
+      </div>
+    </section>
+
+    <div class="toast" role="status"><span class="check" aria-hidden="true">✓</span><span>무떡 <span class="tq v1">1</span><span class="tq v2">2</span><span class="tq v3">3</span><span class="tq v4">4</span><span class="tq v5">5</span><span class="tq v6">6</span><span class="tq v7">7</span><span class="tq v8">8</span><span class="tq v9">9</span>판을 장바구니에 담았어요</span></div>
+  </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logo"><img src="../image/logo-mark-footer.svg" alt=""><span class="logo-word"><span class="logo-ko">점심</span><span class="logo-zh" lang="zh-Hant"><span>點</span><span>心</span></span></span></div>
+    <div class="footer-cols">
+      <div>
+        <h2 class="footer-title" lang="en">COMPANY INFORMATION</h2>
+        <ul class="footer-info">
+          <li>주식회사 디지털미디어디자인</li>
+          <li>경기도 의왕시 계원대학로 66 (내손동)</li>
+          <li>대표자 : 배서윤</li>
+          <li>영업 : 평일 11:30 – 14:00 (주말 · 공휴일 휴무)</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title" lang="en">HELP</h2>
+        <ul class="footer-info">
+          <li>전화 : <a href="tel:020000000">02-000-0000</a></li>
+          <li>상담시간 : 평일 9시~12시, 13시~18시(주말/공휴일 제외)</li>
+        </ul>
+      </div>
+    </div>
+    <img class="footer-map" src="../image/visit-map.png" alt="약도: 계원대학로 옆, 학교 정문 방향에 있는 점심 點心" width="320" height="234">
+    <p class="footer-copy" lang="en">Copyright © 2026 점심 點心. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
